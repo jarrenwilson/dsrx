@@ -1,0 +1,9 @@
+* sky130 1.8 V NMOS and PMOS, typical corner. W and L are in microns.
+.option scale=1.0u
+.param mc_mm_switch=0 mc_pr_switch=0
+.param sky130_fd_pr__nfet_01v8__dlc_rotweak=0 sky130_fd_pr__pfet_01v8__dlc_rotweak=0
+.include "pdk/models/parameters/lod.spice"
+.include "pdk/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__mismatch.corner.spice"
+.include "pdk/cells/pfet_01v8/sky130_fd_pr__pfet_01v8__mismatch.corner.spice"
+.include "pdk/cells/nfet_01v8/sky130_fd_pr__nfet_01v8__tt.corner.spice"
+.include "pdk/cells/pfet_01v8/sky130_fd_pr__pfet_01v8__tt.corner.spice"

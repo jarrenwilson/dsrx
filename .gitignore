@@ -1,0 +1,11 @@
+build/
+__pycache__/
+.venv/
+.DS_Store
+*.vcd
+*.vvp
+*.raw
+analog/sky130/pdk/
+*-backups/
+*.kicad_prl
+fp-info-cache

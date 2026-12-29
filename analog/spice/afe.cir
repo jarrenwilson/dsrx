@@ -1,0 +1,41 @@
+* First-order delta-sigma front end: R-C summing node, comparator, FPGA flip-flop
+.param VDD=3.3 FS=3.375e6 T='1/FS'
+
+* 16 kHz tone, 1.0 V peak, AC coupled like the headphone jack
+Vsig  src 0   SIN(0 1.0 16k)
+Cc    src a   1u    ic=-1.65
+R1    a   n   10k
+R2    fb  n   10k
+C1    n   0   1n    ic=1.65
+
+* Reference: two 10k across the supply, decoupled
+Vdd   vdd 0   {VDD}
+R3    vdd ref 10k
+R4    ref 0   10k
+C2    ref 0   100n  ic=1.65
+
+* MCP6561-class comparator: 5 mV hysteresis, about 60 ns delay
+S1    vdd c1  ref n  comp
+S2    c1  0   n  ref comp
+.model comp SW(vt=0 vh=2.5m ron=100 roff=100meg)
+Rd    c1  cmp 1k
+Cd    cmp 0   86p
+
+* FPGA flip-flop clocked at FS
+Vclk  ck  0   PULSE(0 3.3 0 2n 2n {T/2} {T})
+Ain   [cmp ck] [dcmp dck] logic_in
+.model logic_in adc_bridge(in_low=1.65 in_high=1.65)
+Aff   dcmp dck NULL NULL dfb NULL ff
+.model ff d_dff(clk_delay=5n ic=0)
+Aout  [dfb] [fb] pin
+.model pin dac_bridge(out_low=0 out_high=3.3 t_rise=2n t_fall=2n)
+
+.options interp method=gear
+.control
+save v(fb) v(n)
+tran 40n 24m uic
+set wr_singlescale
+wrdata build/afe.txt v(fb) v(n)
+quit
+.endc
+.end

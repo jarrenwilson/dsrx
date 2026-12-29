@@ -1,0 +1,28 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: echo "PY=$(which python3)" >> "$GITHUB_ENV"
+      - uses: YosysHQ/setup-oss-cad-suite@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - run: make lint
+      - run: make test
+      - run: make bit TOP=blinky
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: plots
+          path: build/*.png
+          if-no-files-found: ignore

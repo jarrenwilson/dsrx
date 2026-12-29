@@ -1,0 +1,33 @@
+* StrongARM latch comparator, sky130, 1.8 V.  ngspice -b analog/sky130/strongarm.cir
+* Goal at 1 mV input, 0.9 V common mode, 10 fF loads: decide in under 300 ps, under 200 fJ a decision.
+.include models.spice
+
+.subckt strongarm vdd ck ip in op on
+* TODO, in this order:
+*   tail NMOS gated by ck
+*   input pair, gates ip and in, drains x and y
+*   cross-coupled NMOS pair from x, y to on, op
+*   cross-coupled PMOS pair from vdd to on, op
+*   four PMOS precharge switches gated by ck on on, op, x, y
+* Device line format: XM1 drain gate source bulk sky130_fd_pr__nfet_01v8 w=4 l=0.15
+Rkeep on op 1meg
+.ends
+
+.param vid=1m
+Vdd vdd 0 1.8
+Vck ck  0 PULSE(0 1.8 1n 50p 50p 4n 8n)
+Vip ip  0 {0.9+vid/2}
+Vin in  0 {0.9-vid/2}
+X1  vdd ck ip in op on strongarm
+C1  on 0 10f
+C2  op 0 10f
+
+.control
+tran 2p 17n
+meas tran t_decide trig v(ck) val=0.9 rise=2 targ v(on) val=0.9 fall=2
+meas tran q integ i(Vdd) from=9n to=17n
+let energy = -q * 1.8
+print energy
+quit
+.endc
+.end
