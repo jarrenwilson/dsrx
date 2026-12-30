@@ -1,7 +1,7 @@
 SHELL := /bin/bash
 # Run every command from the repo root.
 # Add a block here once its test passes. CI and `make test` run exactly this list.
-DONE := strobe_gen
+DONE := strobe_gen uart_tx
 
 RTL   ?= rtl
 PY    ?= python3

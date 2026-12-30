@@ -11,7 +11,9 @@ module nco (
     output logic signed [11:0] cos,
     output logic signed [11:0] sin
 );
-    // TODO: logic signed [11:0] rom [0:1023];  initial $readmemh("rtl/sine1024.hex", rom);
+    // TODO: 
+    logic signed [11:0] rom [0:1023];  
+    initial $readmemh("rtl/sine1024.hex", rom);
     assign valid = 1'b0;
     assign cos   = '0;
     assign sin   = '0;
