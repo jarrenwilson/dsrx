@@ -13,7 +13,7 @@ Target: Sipeed Tang Nano 20K (Gowin GW2AR-18), 27 MHz, open-source tools.
 ## Status
 
 - [x] strobe_gen
-- [ ] uart_tx
+- [x] uart_tx
 - [ ] nco
 - [ ] dsm_dac
 - [ ] cic_decim
