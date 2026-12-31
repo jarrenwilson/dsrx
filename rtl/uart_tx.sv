@@ -16,7 +16,7 @@ module uart_tx #(
     logic[3:0] bit_cnt;
     logic [9:0] shift_register;
 
-    assign ready = (bit_cnt == 0); // can i take new byte?
+    assign ready = (bit_cnt == 0); // can i take new byte? // ready = 1
     assign tx = ready ? 1'b1 : shift_register[0];
 
     always_ff @(posedge clk) begin
@@ -35,7 +35,7 @@ module uart_tx #(
             bit_cnt <= bit_cnt - 1'b1; // decrement counter as one bit is now shifted in
             shift_register <= {1'b1, shift_register[9:1]}; // shift out LSB shift in 1 from MSB
         end else begin
-            baud_cnt <= baud_cnt +1'b1;
+            baud_cnt <= baud_cnt + 1'b1;
         end
     end
 endmodule

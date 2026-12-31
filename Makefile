@@ -2,7 +2,7 @@ SHELL := /bin/bash
 # Run every command from the repo root.
 # Add a block here once its test passes. CI and `make test` run exactly this list.
 DONE := strobe_gen uart_tx
-
+TESTS:= uart_tx_reset
 RTL   ?= rtl
 PY    ?= python3
 TOP   ?= blinky
@@ -25,7 +25,7 @@ help:
 	@echo "make prog TOP=...    load it (lost at power-off)"
 	@echo "make flash TOP=...   store it in flash"
 
-test: $(DONE:%=test-%)
+test: $(DONE:%=test-%) $(TESTS:%=test-%)
 
 test-%:
 	@mkdir -p $(B)
